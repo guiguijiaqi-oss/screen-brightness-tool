@@ -13,11 +13,15 @@
 
 前往本仓库右侧 **Releases** 页面下载安装包：
 
-- **一键安装包（推荐）**：`ScreenBrightness-Setup-v1.0.0-win-x64.exe`
-  - 双击运行即可将软件安装到 C 盘标准用户软件目录 `%LOCALAPPDATA%\Programs\ScreenBrightness`
-  - 自动创建「开始菜单」快捷方式，并注册 Windows「应用和功能」卸载项
-- **绿色压缩包**：`ScreenBrightness-v1.0.0-win-x64.zip`
-  - 解压后可直接双击 `ScreenBrightness.exe` 运行，或运行 `install.bat` 安装到 C 盘、`uninstall.bat` 一键卸载
+- **Program Files 一键安装包（推荐，需 UAC 管理员确认）**：`ScreenBrightness-Setup-ProgramFiles-v1.1.0-win-x64.exe`
+  - 原生 C# UAC 安装器，自带 Windows 管理员盾牌图标，无批处理编码/换行符问题
+  - 安装到 `C:\Program Files\ScreenBrightness\`
+  - 自动创建 **桌面快捷方式**（`屏幕亮度调节.lnk`）与「开始菜单」快捷方式
+  - 自动开启 **开机自动启动**，并注册 Windows「应用和功能」卸载项
+- **用户目录免 UAC 安装包**：`ScreenBrightness-Setup-User-v1.1.0-win-x64.exe`
+  - 无需管理员权限，安装到 `%LOCALAPPDATA%\Programs\ScreenBrightness\`
+- **绿色压缩包**：`ScreenBrightness-v1.1.0-win-x64.zip`
+  - 解压后可直接双击 `ScreenBrightness.exe` 运行，或使用内附的 `install.bat` / `uninstall.bat`
 
 ## 核心功能
 
@@ -39,13 +43,13 @@
 # 仅编译主程序
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 
-# 编译主程序并生成安装包与压缩包（输出到 dist/）
+# 编译主程序并生成全部安装包与压缩包（输出到 dist/）
 powershell -ExecutionPolicy Bypass -File .\package.ps1
 ```
 
 ## 卸载方式
 
 - 在 Windows「设置 → 应用 → 应用和功能」中找到 **ScreenBrightness（非通用个人亮度工具）** 点击卸载；或
-- 直接运行安装目录 `%LOCALAPPDATA%\Programs\ScreenBrightness\uninstall.bat`。
+- 直接运行安装目录下的 `uninstall.bat`（`C:\Program Files\ScreenBrightness\uninstall.bat` 或 `%LOCALAPPDATA%\Programs\ScreenBrightness\uninstall.bat`）。
 
 > 配置文件默认保存在 `%APPDATA%\ScreenBrightnessTray\settings.ini`。

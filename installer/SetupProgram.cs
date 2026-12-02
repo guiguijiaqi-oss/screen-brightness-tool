@@ -14,7 +14,7 @@ namespace ScreenBrightnessSetup
     {
         private const string AppName = "ScreenBrightness";
         private const string DisplayName = "ScreenBrightness（非通用个人亮度工具）";
-        private const string Version = "1.0.0";
+        private const string Version = "1.1.0";
         private const string Publisher = "guiguijiaqi-oss";
         private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
         private const string RunValueName = "ScreenBrightnessTray";
